@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { LanguageProvider } from "@/lib/language-context";
 import { Layout } from "@/components/layout";
 import { useEffect } from "react";
+import { isSupabaseConfigured } from "@/lib/supabase";
 
 // Pages
 import NotFound from "@/pages/not-found";
@@ -87,6 +88,21 @@ function Router() {
 }
 
 function App() {
+  if (!isSupabaseConfigured) {
+    return (
+      <div className="min-h-screen bg-[#0B0E13] flex items-center justify-center p-6 text-center text-white">
+        <div className="max-w-md space-y-3">
+          <h1 className="text-2xl font-bold">Supabase is not configured</h1>
+          <p className="text-muted-foreground">
+            Add the repository variables <code>SUPABASE_URL</code> and <code>SUPABASE_ANON_KEY</code>
+            (GitHub → Settings → Secrets and variables → Actions → Variables), then re-run the
+            “Deploy to GitHub Pages” workflow.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
