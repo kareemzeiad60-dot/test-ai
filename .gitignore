@@ -8,3 +8,12 @@ cattle_model.h5
 
 # Supabase
 .supabase/
+
+# Dependencies / build output
+node_modules/
+dist/
+.env
+.env.local
+
+# Keep the converted TensorFlow.js weights (they are .bin shards)
+!artifacts/cattle-ai/public/model/*.bin
