@@ -1,6 +1,6 @@
 import { useLanguage } from "@/lib/language-context";
-import { useListAnalyses } from "@workspace/api-client-react";
-import { getListAnalysesQueryKey } from "@workspace/api-client-react";
+import { useListAnalyses } from "@/lib/api";
+import { getListAnalysesQueryKey } from "@/lib/api";
 import { motion } from "framer-motion";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Activity, Target, Layers, PieChart } from "lucide-react";

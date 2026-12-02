@@ -1,4 +1,4 @@
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language-context";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, Activity, History, LogOut, Menu, Globe } from "lucide-react";
