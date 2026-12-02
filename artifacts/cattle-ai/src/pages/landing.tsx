@@ -1,4 +1,4 @@
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language-context";
 import { Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ export default function LandingPage() {
       {/* Background Image */}
       <div 
         className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-40 mix-blend-luminosity"
-        style={{ backgroundImage: "url('/cattle-hero.jpg')" }}
+        style={{ backgroundImage: `url('${import.meta.env.BASE_URL}cattle-hero.jpg')` }}
       />
       <div className="absolute inset-0 z-0 bg-gradient-to-t from-[#0B0E13] via-[#0B0E13]/80 to-transparent" />
       <div className="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,rgba(61,237,151,0.15)_0%,transparent_70%)]" />

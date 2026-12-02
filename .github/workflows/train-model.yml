@@ -1,0 +1,53 @@
+name: Train model
+
+# Trains the cattle model from the dataset attached to the GitHub Release tagged "data"
+# (asset name: dataset.zip), converts it to TensorFlow.js, commits it, and redeploys the site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python deps
+        run: |
+          pip install "tensorflow==2.18.0" pillow
+          pip install --no-deps tensorflowjs==4.22.0
+          pip install "packaging==23.2" "ml-dtypes<0.5" "protobuf<6" "setuptools<81" \
+            tensorflow_hub six importlib_resources "jax==0.4.35" "jaxlib==0.4.35" \
+            "flax==0.8.5" tf_keras==2.18.0
+
+      - name: Download dataset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download data --pattern dataset.zip --dir /tmp --repo "$GITHUB_REPOSITORY"
+
+      - name: Train
+        run: python scripts/src/train.py /tmp/dataset.zip
+
+      - name: Convert to TensorFlow.js
+        run: python scripts/src/export_tfjs.py
+
+      - name: Commit model
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add artifacts/cattle-ai/public/model artifacts/cattle-predict/labels.json
+          git diff --cached --quiet && echo "No model changes" || git commit -m "Update trained model"
+          git push
+
+      - name: Redeploy site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY"

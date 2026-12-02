@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
-import { Analysis } from "@workspace/api-client-react";
+import { Analysis } from "@/lib/api";
 
 // ── Brand Colors ───────────────────────────────────────────────────────────
 const C = {

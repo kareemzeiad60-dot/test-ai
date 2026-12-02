@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLanguage } from "@/lib/language-context";
-import { useListAnalyses, useDeleteAnalysis, getListAnalysesQueryKey, Analysis } from "@workspace/api-client-react";
+import { useListAnalyses, useDeleteAnalysis, getListAnalysesQueryKey, Analysis } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Trash2, Download, Search, Activity, Calendar } from "lucide-react";

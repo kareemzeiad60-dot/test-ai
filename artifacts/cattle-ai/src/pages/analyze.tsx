@@ -1,7 +1,7 @@
 import { useState, useRef, useCallback } from "react";
-import { useAuth } from "@workspace/replit-auth-web";
+import { useAuth } from "@/lib/auth";
 import { useLanguage } from "@/lib/language-context";
-import { useCreateAnalysis, getListAnalysesQueryKey } from "@workspace/api-client-react";
+import { useCreateAnalysis, getListAnalysesQueryKey } from "@/lib/api";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import { Upload, Camera, X, Image as ImageIcon, CheckCircle2, Download, AlertCircle, Activity } from "lucide-react";
