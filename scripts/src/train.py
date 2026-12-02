@@ -30,6 +30,11 @@ def normalise_name(name):
 
 
 def extract_zip(zip_path):
+    if not zipfile.is_zipfile(zip_path):
+        sys.exit(
+            f"❌ {zip_path} is not a valid ZIP file (it may be a RAR/7z archive renamed to .zip). "
+            "Re-compress the dataset as a real .zip and upload it again."
+        )
     print(f"\n📦 فك ضغط {zip_path} …", flush=True)
     if os.path.exists(EXTRACT_DIR):
         shutil.rmtree(EXTRACT_DIR)
@@ -53,6 +58,16 @@ def extract_zip(zip_path):
     return best
 
 
+def is_valid_image(path):
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im.verify()
+        return True
+    except Exception:
+        return False
+
+
 def prepare_split(data_dir):
     print("\n✂️  تقسيم 80/20 …", flush=True)
     split_root = os.path.join(EXTRACT_DIR, "_split")
@@ -65,6 +80,10 @@ def prepare_split(data_dir):
             continue
         images = [f for f in os.listdir(src)
                   if os.path.splitext(f)[1].lower() in IMG_EXTS]
+        bad = [f for f in images if not is_valid_image(os.path.join(src, f))]
+        if bad:
+            print(f"   ⚠️  {cls}: skipping {len(bad)} unreadable image(s)", flush=True)
+            images = [f for f in images if f not in set(bad)]
         if len(images) < MIN_IMAGES:
             removed.append((cls, len(images)))
             continue
